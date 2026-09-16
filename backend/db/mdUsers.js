@@ -41,7 +41,12 @@ async function getAllMdEmployeeCodes() {
   return result.rows.map((r) => r.MD_ID);
 }
 
+<<<<<<< HEAD
 // Every row in MD_USERS (active or not) 
+=======
+// Every row in MD_USERS (active or not) — used by the admin "Manage MD" UI
+// so an admin can see who currently has the designation, and revoke it.
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
 async function listMdUsers() {
   const result = await withConnection((conn) =>
     conn.execute(

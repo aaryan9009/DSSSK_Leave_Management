@@ -46,6 +46,7 @@ export default function MdDashboard() {
   const [view, setView] = useState('APPROVALS'); // 'APPROVALS' | 'MINE'
   const dateInputRef = useRef(null);
 
+<<<<<<< HEAD
   const inFlight = useRef(false);
   const load = useCallback(async () => {
     // See the matching comment in HodDashboard.jsx: skip a poll tick if the
@@ -53,6 +54,9 @@ export default function MdDashboard() {
     // overlapping requests to pile up and exhaust the Oracle pool.
     if (inFlight.current) return;
     inFlight.current = true;
+=======
+  const load = useCallback(async () => {
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
     try {
       const all = await getMdLeaveRequests();
       if (Array.isArray(all)) {
@@ -70,7 +74,10 @@ export default function MdDashboard() {
       setLoadError(t('mdDashboard.loadError'));
     } finally {
       setLoading(false);
+<<<<<<< HEAD
       inFlight.current = false;
+=======
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
     }
   }, [t]);
 
@@ -89,14 +96,22 @@ export default function MdDashboard() {
   }, [load]);
 
   useEffect(() => { load(); }, [load]);
+<<<<<<< HEAD
   // Refresh every 15 seconds (was 5s — see the matching comment in
   // HodDashboard.jsx for why that was too aggressive).
+=======
+  // Automatically refresh dashboard every 5 seconds
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
   useEffect(() => {
     const interval = setInterval(() => {
       if (document.visibilityState === 'visible') {
         load();
       }
+<<<<<<< HEAD
     }, 15000);
+=======
+    }, 5000);
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
 
     return () => clearInterval(interval);
   }, [load]);

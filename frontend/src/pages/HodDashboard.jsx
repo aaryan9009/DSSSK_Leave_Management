@@ -48,11 +48,15 @@ export default function HodDashboard() {
   const [view, setView] = useState('APPROVALS'); // 'APPROVALS' | 'MINE'
   const dateInputRef = useRef(null);
 
+<<<<<<< HEAD
   const inFlight = useRef(false);
   const load = useCallback(async () => {
 
   if (inFlight.current) return;
   inFlight.current = true;
+=======
+  const load = useCallback(async () => {
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
   try {
     const all = await getHodLeaveRequests();
     setRequests(all);
@@ -60,7 +64,10 @@ export default function HodDashboard() {
     console.error('Failed to load HOD leave requests:', error);
   } finally {
     setLoading(false);
+<<<<<<< HEAD
     inFlight.current = false;
+=======
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
   }
 }, []);
 
@@ -79,16 +86,24 @@ export default function HodDashboard() {
 }, [load]);
 
   useEffect(() => { load(); }, [load]);
+<<<<<<< HEAD
   // Refresh every 15 seconds (was 5s — too aggressive for a leave-approval
   // list; combined with the same interval on other dashboards and the
   // nested MyLeaveRequests widget, 5s polling was enough concurrent load
   // to periodically exhaust the Oracle connection pool).
+=======
+  // Automatically refresh dashboard every 5 seconds
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
 useEffect(() => {
   const interval = setInterval(() => {
     if (document.visibilityState === 'visible') {
       load();
     }
+<<<<<<< HEAD
   }, 15000);
+=======
+  }, 5000);
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
 
   return () => clearInterval(interval);
 }, [load]);

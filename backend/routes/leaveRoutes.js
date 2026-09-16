@@ -173,7 +173,18 @@ router.post('/leave-requests', requireAuth(['EMPLOYEE', 'HOD', 'MD']), async (re
     });
     res.json({ ok: true, request: { requestId: inserted.srno, appNo: inserted.appNo } });
 
+<<<<<<< HEAD
     
+=======
+    // Notify whoever approves this request — fire-and-forget, after the
+    // response has already gone out, so a slow/failed push never delays or
+    // breaks the leave submission itself.
+    //   EMPLOYEE -> their department's HOD(s) (unchanged)
+    //   HOD      -> the Managing Director (an HOD no longer approves their
+    //               own leave from their own dashboard — see hodRoutes.js)
+    //   MD       -> no one above the MD to notify; the MD approves their own
+    //               leave from the MD dashboard itself.
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
     (async () => {
       try {
         const emp = await datta.getEmployeeByCode(empId);

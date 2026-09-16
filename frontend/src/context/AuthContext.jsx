@@ -9,7 +9,15 @@ const TOKEN_KEY = 'token';
 
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);
+<<<<<<< HEAD
   
+=======
+  // Loading is true until we've checked persistent storage for an existing
+  // session. Screens (ProtectedRoute in particular) must wait for this
+  // before deciding whether to redirect to /login — otherwise a real,
+  // still-valid session gets bounced to the login page for a flash while
+  // storage is still being read.
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {

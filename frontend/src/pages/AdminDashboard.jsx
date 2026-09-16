@@ -52,6 +52,7 @@ export default function AdminDashboard() {
   const [selectedDate, setSelectedDate] = useState(null);
   const dateInputRef = useRef(null);
 
+<<<<<<< HEAD
   const inFlight = useRef(false);
   const load = useCallback(async (showLoading = false) => {
     // See the matching comment in HodDashboard.jsx: skip a poll tick if the
@@ -59,6 +60,9 @@ export default function AdminDashboard() {
     // overlapping requests to pile up and exhaust the Oracle pool.
     if (inFlight.current) return;
     inFlight.current = true;
+=======
+  const load = useCallback(async (showLoading = false) => {
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
     if (showLoading) {
       setLoading(true);
     }
@@ -71,7 +75,10 @@ export default function AdminDashboard() {
       console.error("Failed to load admin leave history:", error);
     } finally {
       setLoading(false);
+<<<<<<< HEAD
       inFlight.current = false;
+=======
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
     }
   }, []);
 
@@ -80,15 +87,23 @@ export default function AdminDashboard() {
     load(true);
   }, [load]);
 
+<<<<<<< HEAD
   // Background refresh — does NOT show skeleton/loading. Every 15 seconds
   // (was 5s — too aggressive; see the matching comment in
   // HodDashboard.jsx).
+=======
+  // Background refresh — does NOT show skeleton/loading
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
   useEffect(() => {
     const interval = setInterval(() => {
       if (document.visibilityState === "visible") {
         load(false);
       }
+<<<<<<< HEAD
     }, 15000);
+=======
+    }, 5000);
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
 
     return () => clearInterval(interval);
   }, [load]);

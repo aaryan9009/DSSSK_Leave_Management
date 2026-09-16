@@ -3,7 +3,11 @@ import axios from 'axios';
 import { getItem, setItem } from './storage.js';
 
 const API = axios.create({
+<<<<<<< HEAD
   baseURL: import.meta.env.VITE_API_BASE_URL || 'http://10.24.71.174:4000/api',
+=======
+  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000/api',
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
 });
 
 // Automatically attach JWT token. Reads from persistent (native) storage —
@@ -186,7 +190,31 @@ export async function findUserById(userId) {
   }
 }
 
+<<<<<<< HEAD
 
+=======
+// export async function loginUser(userId, password) {
+//   try {
+//     const res = await API.post('/auth/login', {
+//       userId,
+//       password,
+//     });
+
+//     if (res.data.token) {
+//       await saveToken(res.data.token);
+//     }
+
+//     return res.data;
+//   } catch (err) {
+//     return {
+//       ok: false,
+//       error:
+//         err.response?.data?.error ||
+//         'Login failed.',
+//     };
+//   }
+// }
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
 export async function loginUser(userId, password) {
   try {
     const res = await API.post('/auth/login', {

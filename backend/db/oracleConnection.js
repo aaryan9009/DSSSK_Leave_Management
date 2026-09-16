@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 require('dotenv').config();
 const oracledb = require('oracledb');
 
@@ -14,6 +15,26 @@ if (process.env.ORACLE_CLIENT_LIB_DIR) {
     'to your 64-bit Instant Client folder, or the connection will fail.'
   );
 }
+=======
+// ============================================================================
+// Oracle DB connection pool
+// Requires Oracle Instant Client for "thick mode" if connecting to Oracle 11g,
+// or works in pure "thin mode" (no client install needed) for Oracle 12.1+.
+// ============================================================================
+// require('dotenv').config();
+// const oracledb = require('oracledb');
+
+// oracledb.outFormat = oracledb.OUT_FORMAT_OBJECT;
+// oracledb.autoCommit = true;
+
+
+require('dotenv').config();
+const oracledb = require('oracledb');
+
+oracledb.initOracleClient({
+  libDir: 'C:\\oracle\\instantclient_23_0'
+});
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
 
 oracledb.outFormat = oracledb.OUT_FORMAT_OBJECT;
 oracledb.autoCommit = true;
@@ -29,6 +50,7 @@ async function initPool() {
     poolMin: Number(process.env.ORACLE_POOL_MIN || 2),
     poolMax: Number(process.env.ORACLE_POOL_MAX || 10),
     poolIncrement: 1,
+<<<<<<< HEAD
 
     // --- Stale-connection protection ------------------------------------
     // A firewall, VPN, or the Oracle server itself will often silently drop
@@ -53,11 +75,14 @@ async function initPool() {
     // stuck request can't hang forever.
     queueTimeout: 60000,
     queueMax: 500,
+=======
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
   });
   console.log('[oracle] connection pool created');
   return pool;
 }
 
+<<<<<<< HEAD
 // Oracle/network error codes that mean "this specific connection is dead",
 // not "the query was wrong" — safe to silently retry once on a fresh
 // connection rather than failing the caller's request.
@@ -98,6 +123,13 @@ async function withConnection(fn, _isRetry = false) {
       return withConnection(fn, true);
     }
     throw err;
+=======
+async function withConnection(fn) {
+  const p = await initPool();
+  const conn = await p.getConnection();
+  try {
+    return await fn(conn);
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
   } finally {
     try { await conn.close(); } catch (e) { console.error('[oracle] close error', e); }
   }
@@ -108,4 +140,7 @@ async function closePool() {
 }
 
 module.exports = { initPool, withConnection, closePool, oracledb };
+<<<<<<< HEAD
 
+=======
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9

@@ -221,7 +221,17 @@ if (emp) {
     }
   });
 }
+<<<<<<< HEAD
     
+=======
+    //   const match = await bcrypt.compare(password, creds.PASSWORD_HASH);
+    //   if (!match) return res.status(401).json({ ok: false, error: 'Incorrect password.' });
+
+    //   const { role, user } = userFromEmployee(emp, creds.MUST_CHANGE_PW === 1);
+    //   const token = sign(tokenForEmployee(role, emp));
+    //   return res.json({ ok: true, token, user: { ...user, role } });
+    // }
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
 
     const admin = await withConnection((conn) => conn.execute(
       `SELECT username, password_hash, full_name FROM ${ADMIN_USERS}

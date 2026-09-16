@@ -10,6 +10,12 @@ const hodRoutes = require('./routes/hodRoutes');
 const mdRoutes = require('./routes/mdRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 
+<<<<<<< HEAD
+=======
+// const app = express();
+// app.use(cors({ origin: process.env.CORS_ORIGIN || '*' }));
+// app.use(express.json());
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
 
 const app = express();
 
@@ -48,6 +54,7 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 4000;
 
+<<<<<<< HEAD
 let server;
 
 initPool()
@@ -58,12 +65,20 @@ initPool()
     server.on('error', (err) => {
       console.error('[server] HTTP server error:', err);
     });
+=======
+initPool()
+  .then(() => {
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
   })
   .catch((err) => {
     console.error('[server] failed to connect to Oracle DB:', err.message);
     process.exit(1);
   });
 
+<<<<<<< HEAD
 // ============================================================================
 // Crash safety net.
 // ============================================================================
@@ -87,3 +102,8 @@ async function shutdown() {
 
 process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);
+=======
+process.on('SIGINT', async () => { await closePool(); process.exit(0); });
+process.on('SIGTERM', async () => { await closePool(); process.exit(0); });
+
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9

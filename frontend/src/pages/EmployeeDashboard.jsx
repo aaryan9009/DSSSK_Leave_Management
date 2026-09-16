@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import { useEffect, useState, useCallback, useRef } from "react";
+=======
+import { useEffect, useState, useCallback } from "react";
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar.jsx";
 import LeaveBalanceRing from "../components/LeaveBalanceRing.jsx";
@@ -49,6 +53,7 @@ export default function EmployeeDashboard() {
   const [tab, setTab] = useState("ALL");
   const [toast, setToast] = useState(null);
 
+<<<<<<< HEAD
   const inFlight = useRef(false);
   const load = useCallback(
     async (showLoader = false) => {
@@ -57,6 +62,10 @@ export default function EmployeeDashboard() {
       // cause overlapping requests to pile up and exhaust the Oracle pool.
       if (inFlight.current) return;
       inFlight.current = true;
+=======
+  const load = useCallback(
+    async (showLoader = false) => {
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
       try {
         if (showLoader) {
           setLoading(true);
@@ -73,7 +82,10 @@ export default function EmployeeDashboard() {
         console.error("Employee dashboard load error:", error);
       } finally {
         setLoading(false);
+<<<<<<< HEAD
         inFlight.current = false;
+=======
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
       }
     },
     [empId],
@@ -97,15 +109,23 @@ export default function EmployeeDashboard() {
     };
   }, [load]);
 
+<<<<<<< HEAD
   // Silent background refresh, every 15 seconds (was 10s — see the
   // matching comment in HodDashboard.jsx for why the polling was too
   // aggressive across all the dashboards combined).
+=======
+  // Silent background refresh
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
   useEffect(() => {
     const interval = setInterval(() => {
       if (document.visibilityState === "visible") {
         load(false);
       }
+<<<<<<< HEAD
     }, 15000);
+=======
+    }, 10000);
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
 
     return () => clearInterval(interval);
   }, [load]);

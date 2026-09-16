@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import { useEffect, useState, useCallback, useRef } from 'react';
+=======
+import { useEffect, useState, useCallback } from 'react';
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
 import StatusBadge from './StatusBadge.jsx';
 import LeaveBalanceRing from './LeaveBalanceRing.jsx';
 import { getMyLeaveRequests, cancelMyLeaveRequest, getLeaveBalances, LEAVE_POLICY } from '../services/api.js';
@@ -40,6 +44,7 @@ export default function MyLeaveRequests({ empId, title, subtitle, showBalances =
   const [tab, setTab] = useState('ALL');
   const [toast, setToast] = useState(null);
 
+<<<<<<< HEAD
   const inFlight = useRef(false);
   const load = useCallback(async () => {
     // See the matching comment in HodDashboard.jsx: skip a poll tick if the
@@ -48,6 +53,9 @@ export default function MyLeaveRequests({ empId, title, subtitle, showBalances =
     // this guard it adds its own overlapping polling on top of theirs.
     if (inFlight.current) return;
     inFlight.current = true;
+=======
+  const load = useCallback(async () => {
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
     try {
       const [reqs, bal] = await Promise.all([
         getMyLeaveRequests(empId),
@@ -59,7 +67,10 @@ export default function MyLeaveRequests({ empId, title, subtitle, showBalances =
       console.error('Failed to load my leave requests:', error);
     } finally {
       setLoading(false);
+<<<<<<< HEAD
       inFlight.current = false;
+=======
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
     }
   }, [empId, showBalances]);
 
@@ -67,7 +78,11 @@ export default function MyLeaveRequests({ empId, title, subtitle, showBalances =
   useEffect(() => {
     const interval = setInterval(() => {
       if (document.visibilityState === 'visible') load();
+<<<<<<< HEAD
     }, 15000);
+=======
+    }, 10000);
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
     return () => clearInterval(interval);
   }, [load]);
 

@@ -1,4 +1,20 @@
+<<<<<<< HEAD
 
+=======
+// ============================================================================
+// Persistent key/value storage for the app's login session.
+//
+// WHY NOT sessionStorage/localStorage directly:
+// - sessionStorage lives only as long as the WebView instance. On Android,
+//   swiping the app away from Recents (or the OS killing it in the
+//   background) destroys that WebView instance, which wipes sessionStorage —
+//   this was the cause of users getting logged out just from closing the app.
+// - Capacitor's Preferences plugin stores data natively (SharedPreferences on
+//   Android / UserDefaults on iOS), completely independent of the WebView
+//   lifecycle, so it survives the app being closed, swiped from recents, or
+//   the OS reclaiming memory. On plain web (e.g. `vite dev` in a browser)
+//   Preferences transparently falls back to localStorage.
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
 // ============================================================================
 import { Preferences } from '@capacitor/preferences';
 

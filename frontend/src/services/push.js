@@ -1,3 +1,93 @@
+<<<<<<< HEAD
+=======
+// // ============================================================================
+// // Push notification registration (Capacitor + Firebase Cloud Messaging).
+// //
+// // Only ever called for EMPLOYEE / HOD sessions — never ADMIN (see
+// // initPushNotifications call sites: App.jsx checks the role before calling
+// // this at all, so no admin device token is ever registered).
+// // ============================================================================
+// import { Capacitor } from '@capacitor/core';
+// import { PushNotifications } from '@capacitor/push-notifications';
+// import API from './api.js';
+// import { getItem, setItem, removeItem } from './storage.js';
+
+// const LAST_TOKEN_KEY = 'fcm_token';
+
+// async function registerTokenWithBackend(token) {
+//   try {
+//     await API.post('/notifications/register-token', {
+//       token,
+//       platform: Capacitor.getPlatform(),
+//     });
+//     await setItem(LAST_TOKEN_KEY, token);
+//   } catch (e) {
+//     console.error('[push] failed to register token with backend:', e.message);
+//   }
+// }
+
+// // Call once, after a successful EMPLOYEE/HOD login (and again on app start
+// // if already logged in) — requests notification permission and starts
+// // listening for the FCM token + incoming pushes. Safe to call more than
+// // once; Capacitor no-ops duplicate listener registration internally is not
+// // guaranteed, so callers should still only call this once per app session
+// // (handled in App.jsx).
+// export async function initPushNotifications() {
+//   // Push notifications only work on native (Android/iOS) builds, not in a
+//   // plain browser tab — skip entirely on web so `vite dev` isn't broken by
+//   // a missing native plugin.
+//   if (!Capacitor.isNativePlatform()) return;
+
+//   let permStatus = await PushNotifications.checkPermissions();
+//   if (permStatus.receive === 'prompt') {
+//     permStatus = await PushNotifications.requestPermissions();
+//   }
+//   if (permStatus.receive !== 'granted') {
+//     console.warn('[push] notification permission not granted');
+//     return;
+//   }
+
+//   await PushNotifications.register();
+
+//   PushNotifications.addListener('registration', (token) => {
+//     registerTokenWithBackend(token.value);
+//   });
+
+//   PushNotifications.addListener('registrationError', (err) => {
+//     console.error('[push] registration error:', err.error);
+//   });
+
+//   // Foreground push received while the app is open — the OS already shows
+//   // nothing in this case on Android, so surface it (a toast/banner can be
+//   // wired up here later if the app gets one; for now this at least logs it
+//   // for debugging).
+//   PushNotifications.addListener('pushNotificationReceived', (notification) => {
+//     console.log('[push] received in foreground:', notification);
+//   });
+
+//   // Person tapped a notification (app was backgrounded/closed).
+//   PushNotifications.addListener('pushNotificationActionPerformed', (action) => {
+//     console.log('[push] tapped:', action.notification);
+//   });
+// }
+
+// // Call on explicit logout so this device stops receiving pushes for the
+// // account that just signed out.
+// export async function unregisterPushNotifications() {
+//   if (!Capacitor.isNativePlatform()) return;
+//   try {
+//     const token = await getItem(LAST_TOKEN_KEY);
+//     if (token) {
+//       await API.post('/notifications/unregister-token', { token });
+//       await removeItem(LAST_TOKEN_KEY);
+//     }
+//     await PushNotifications.removeAllListeners();
+//   } catch (e) {
+//     console.error('[push] failed to unregister token:', e.message);
+//   }
+// }
+
+>>>>>>> 27ea50c72374747b2e9b0835a81989e45fe7dee9
 
 import { PushNotifications } from '@capacitor/push-notifications';
 import { Capacitor } from '@capacitor/core';
